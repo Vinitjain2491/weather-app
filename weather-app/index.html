@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Immersive weather app with animated backgrounds, real-time forecasts, and beautiful glassmorphism UI powered by OpenWeatherMap." />
+  <title>SkyPulse — Immersive Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Particle canvas for weather animations -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Dynamic gradient background -->
+  <div id="bg-gradient" class="bg-gradient"></div>
+
+  <!-- Main app container -->
+  <div class="app-container">
+
+    <!-- Header / Search -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">SkyPulse</span>
+      </div>
+      <div class="search-bar" id="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="city-input" placeholder="Search city..." autocomplete="off" />
+        <button id="geo-btn" class="geo-btn" title="Use my location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+        </button>
+      </div>
+      <button id="unit-toggle" class="unit-toggle" title="Toggle temperature unit">°C</button>
+    </header>
+
+    <!-- Loading spinner -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Fetching weather...</p>
+    </div>
+
+    <!-- Error message -->
+    <div id="error-msg" class="error-msg hidden">
+      <span class="error-icon">⚠</span>
+      <p id="error-text">City not found. Please try again.</p>
+    </div>
+
+    <!-- Main content (hidden until data loads) -->
+    <main id="main-content" class="main-content hidden">
+
+      <!-- Current weather card -->
+      <section class="current-weather" id="current-weather">
+        <div class="cw-top">
+          <div class="cw-location">
+            <h1 id="cw-city">—</h1>
+            <p id="cw-date" class="cw-date">—</p>
+          </div>
+          <div class="cw-temp-wrap">
+            <span id="cw-temp" class="cw-temp">—</span>
+            <span id="cw-unit" class="cw-unit">°C</span>
+          </div>
+        </div>
+        <div class="cw-middle">
+          <img id="cw-icon" class="cw-icon" src="" alt="weather icon" />
+          <p id="cw-desc" class="cw-desc">—</p>
+        </div>
+        <div class="cw-details">
+          <div class="cw-detail" id="detail-feels">
+            <span class="detail-label">Feels Like</span>
+            <span class="detail-value" id="cw-feels">—</span>
+          </div>
+          <div class="cw-detail" id="detail-humidity">
+            <span class="detail-label">Humidity</span>
+            <span class="detail-value" id="cw-humidity">—</span>
+          </div>
+          <div class="cw-detail" id="detail-wind">
+            <span class="detail-label">Wind</span>
+            <span class="detail-value" id="cw-wind">—</span>
+          </div>
+          <div class="cw-detail" id="detail-pressure">
+            <span class="detail-label">Pressure</span>
+            <span class="detail-value" id="cw-pressure">—</span>
+          </div>
+          <div class="cw-detail" id="detail-sunrise">
+            <span class="detail-label">Sunrise</span>
+            <span class="detail-value" id="cw-sunrise">—</span>
+          </div>
+          <div class="cw-detail" id="detail-sunset">
+            <span class="detail-label">Sunset</span>
+            <span class="detail-value" id="cw-sunset">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hourly forecast -->
+      <section class="hourly-section">
+        <h2 class="section-title">Hourly Forecast</h2>
+        <div class="hourly-strip" id="hourly-strip">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- 5-day forecast -->
+      <section class="forecast-section">
+        <h2 class="section-title">5-Day Forecast</h2>
+        <div class="forecast-grid" id="forecast-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Recent searches -->
+    <div class="recent-searches" id="recent-searches">
+      <h3 class="recent-title">Recent Searches</h3>
+      <div class="recent-list" id="recent-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
